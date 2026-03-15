@@ -1,0 +1,44 @@
+flowchart LR
+  %% Custom Showroom Doorbell wiring map (Phase 1 required only)
+
+  subgraph PWR[Power]
+    USB5V["5V USB Supply"]
+    GND["Common Ground"]
+  end
+
+  subgraph ESP["ESP32 DevKitC (U1)"]
+    E5V["5V (Vin)"]
+    EGND["GND"]
+    E16["GPIO16 (RX2)"]
+    E17["GPIO17 (TX2)"]
+  end
+
+  subgraph DFP["DFPlayer Mini (U2)"]
+    DVCC["VCC"]
+    DGND["GND"]
+    DRX["RX"]
+    DTX["TX"]
+    DSP1["SPK_1"]
+    DSP2["SPK_2"]
+  end
+
+  subgraph SPK["Speaker (SPK1)"]
+    SPP["+"]
+    SPN["-"]
+  end
+
+  R1["R1 1k (series)"]
+
+  USB5V --> E5V
+  GND --> EGND
+
+  E5V --> PVCC
+
+  E5V --> DVCC
+  EGND --> DGND
+
+  E17 --> R1 --> DRX
+  DTX --> E16
+
+  DSP1 --> SPP
+  DSP2 --> SPN

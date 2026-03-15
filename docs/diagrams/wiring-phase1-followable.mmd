@@ -1,0 +1,36 @@
+flowchart TB
+  %% Followable wiring layout: power first, then signal, then speaker
+
+  subgraph STEP1[Step 1 - Power Distribution]
+    PWR["Power Source (USB to ESP32)"]
+    E5V["ESP32 5V (Vin)"]
+    EGND["ESP32 GND"]
+    DVCC["DFPlayer VCC"]
+    DGND["DFPlayer GND"]
+
+    PWR --> E5V
+    PWR --> EGND
+    E5V --> DVCC
+    EGND --> DGND
+  end
+
+  subgraph STEP2[Step 2 - Sensor and UART Signals]
+    E17["ESP32 GPIO17 (TX2)"]
+    R1["1k resistor (series)"]
+    DRX["DFPlayer RX"]
+    DTX["DFPlayer TX"]
+    E16["ESP32 GPIO16 (RX2)"]
+
+    E17 --> R1 --> DRX
+    DTX --> E16
+  end
+
+  subgraph STEP3[Step 3 - Speaker]
+    DSP1["DFPlayer SPK_1"]
+    DSP2["DFPlayer SPK_2"]
+    SPP["Speaker +"]
+    SPN["Speaker -"]
+
+    DSP1 --> SPP
+    DSP2 --> SPN
+  end

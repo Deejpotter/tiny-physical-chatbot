@@ -1,0 +1,18 @@
+# PlatformIO build output
+.pio/
+
+# VS Code — auto-generated and personal files (extensions.json is intentionally kept)
+.vscode/launch.json
+.vscode/c_cpp_properties.json
+.vscode/settings.json
+
+# Node / Yarn
+node_modules/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# OS
+.DS_Store
+Thumbs.db
